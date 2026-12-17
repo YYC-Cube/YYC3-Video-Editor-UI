@@ -1,0 +1,10 @@
+{
+  "description": "This premium web-based video editor empowers professional creators and teams with intuitive multi-track editing, AI tools, and a sleek, user-friendly interface.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
