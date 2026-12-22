@@ -20,6 +20,7 @@
 [![Contributing](https://img.shields.io/badge/contributions-welcome-orange)](CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/code_of_conduct-required-red)](CODE_OF_CONDUCT.md)
 [![Security Policy](https://img.shields.io/badge/security-policy-blueviolet)](SECURITY.md)
+[![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](./vitest.config.ts) <!-- yyc3:coverage-badge -->
 
 专业级视频编辑器界面原型：顶部导航、左侧工具栏、中央视频预览、右侧属性面板与底部多轨时间轴。基于 React 18 + Vite 8 + Tailwind CSS 4 暗色模式。Developed by **YYC³ Team** · YYC³ (YanYuCloudCube™).
 
