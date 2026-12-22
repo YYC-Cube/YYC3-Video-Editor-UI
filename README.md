@@ -1,0 +1,136 @@
+# 视频编辑器 UI — YYC3-Video-Editor-UI
+
+![YYC³ Family Banner](public/yyc3-family.png)
+
+> **_YYC³_**（YanYuCloudCube™ · 注册商标）
+> _言启象限 | 语枢未来_
+> **_Words Initiate Quadrants, Language Serves as Core for Future_**
+> _万象归元于云枢 | 深栈智启新纪元_
+> **_All things converge in cloud pivot; Deep stacks ignite a new era of intelligence_**
+
+**中文** | [English](#english)
+
+[![CI](https://github.com/YYC-Cube/YYC3-Video-Editor-UI/actions/workflows/ci.yml/badge.svg)](https://github.com/YYC-Cube/YYC3-Video-Editor-UI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-0.0.1-green.svg)](package.json)
+[![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tested with Vitest](https://img.shields.io/badge/tested_with-Vitest_5-729b1b?logo=vitest&logoColor=white)](tests/smoke.test.ts)
+[![Contributing](https://img.shields.io/badge/contributions-welcome-orange)](CONTRIBUTING.md)
+[![Code of Conduct](https://img.shields.io/badge/code_of_conduct-required-red)](CODE_OF_CONDUCT.md)
+[![Security Policy](https://img.shields.io/badge/security-policy-blueviolet)](SECURITY.md)
+
+专业级视频编辑器界面原型：顶部导航、左侧工具栏、中央视频预览、右侧属性面板与底部多轨时间轴。基于 React 18 + Vite 8 + Tailwind CSS 4 暗色模式。Developed by **YYC³ Team** · YYC³ (YanYuCloudCube™).
+
+## 特性
+
+- **五区布局**（`src/app/App.tsx`）：TopBar / LeftSidebar（工具选择）/ VideoPreview / PropertiesPanel / Timeline，dark 模式自动启用。
+- **多轨时间轴**（`Timeline.tsx`）：缩放（zoom）、播放头（playheadPosition）、轨道数据结构与 5 秒间隔刻度标记。
+- **视频预览**（`VideoPreview.tsx`，146 行）：播放控制与画布预览。
+- **属性面板与工具栏**（`PropertiesPanel.tsx` / `LeftSidebar.tsx`）：参数编辑与工具切换。
+- **路径别名**：`@/` → `src/`。
+
+## 快速开始
+
+```bash
+pnpm install
+pnpm run dev
+pnpm exec tsc --noEmit
+pnpm run test
+pnpm run build
+```
+
+## 架构
+
+```mermaid
+flowchart LR
+    A["index.html → src/main.tsx 入口"] --> B["App 布局状态机（dark）"]
+    B --> C["TopBar 顶部导航"]
+    B --> D["LeftSidebar 工具选择"]
+    B --> E["VideoPreview 预览"]
+    B --> F["PropertiesPanel 属性"]
+    B --> G["Timeline 多轨时间轴"]
+```
+
+| 模块 | 职责 |
+| --- | --- |
+| `index.html` | 挂载点（`#root`） |
+| `src/main.tsx` | React 应用入口 |
+| `src/app/App.tsx` | 布局与工具选择状态 |
+| `src/app/components/Timeline.tsx` 等 | 5 个编辑器面板组件（共 795 行） |
+| `tests/smoke.test.ts` | 基线冒烟测试（挂载点与包名校验） |
+
+## 安全与隐私
+
+- 纯浏览器 UI 原型：无账号、无上传、无追踪与遥测，不处理也不上传媒体。
+- 无真实视频解码渲染，预览与时间轴均为演示数据。
+
+## 文档
+
+| 文档 | 说明 |
+| --- | --- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南 |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 社区行为准则 |
+| [SECURITY.md](SECURITY.md) | 安全政策 |
+| [docs/logs](docs/logs) | 会话日志 |
+
+## 许可证
+
+MIT — 见 [LICENSE](LICENSE)。
+
+---
+
+## English
+
+A professional video editor UI prototype: top navigation, left tool rail, central video preview, right properties panel and a bottom multi-track timeline. Built with React 18, Vite 8 and Tailwind CSS 4 dark mode. Developed by **YYC³ Team** · YYC³ (YanYuCloudCube™).
+
+### Features
+
+- **Five-zone layout** (`src/app/App.tsx`): TopBar / LeftSidebar (tool selection) / VideoPreview / PropertiesPanel / Timeline, with dark mode auto-enabled.
+- **Multi-track timeline** (`Timeline.tsx`): zoom, playhead position, track data structures and 5-second interval markers.
+- **Video preview** (`VideoPreview.tsx`, 146 lines): playback controls and canvas preview.
+- **Properties & tool rail** (`PropertiesPanel.tsx` / `LeftSidebar.tsx`): parameter editing and tool switching.
+- **Path alias**: `@/` → `src/`.
+
+### Quick Start
+
+```bash
+pnpm install
+pnpm run dev
+pnpm exec tsc --noEmit
+pnpm run test
+pnpm run build
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["index.html → src/main.tsx entry"] --> B["App layout state (dark)"]
+    B --> C["TopBar navigation"]
+    B --> D["LeftSidebar tools"]
+    B --> E["VideoPreview"]
+    B --> F["PropertiesPanel"]
+    B --> G["Timeline multi-track"]
+```
+
+### Security / Privacy
+
+- Pure browser UI prototype: no accounts, no uploads, no tracking or telemetry — no media is processed or uploaded.
+- No real video decoding/rendering; preview and timeline are simulated with demo data.
+
+### License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:admin@0379.email">admin@0379.email</a></sub>
+</p>
