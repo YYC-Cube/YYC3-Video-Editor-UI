@@ -1,10 +1,15 @@
 {
-  "description": "This premium web-based video editor empowers professional creators and teams with intuitive multi-track editing, AI tools, and a sleek, user-friendly interface.",
+  "description": "专业级网页视频编辑器界面，支持多轨时间线与直观剪辑交互。",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "title": "YYC³ 视频编辑器 UI",
+  "language": "zh-CN",
+  "icons": {
+    "icon": "/yyc3-icons/favicon/favicon.ico"
   }
 }
